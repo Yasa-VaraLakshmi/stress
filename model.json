@@ -1,0 +1,9 @@
+{
+  "type": "rule",
+  "stress_thresholds": [
+    0.35,
+    0.65
+  ],
+  "emotion_rules": {},
+  "note": "Placeholder model. Replace with trained model when dataset is available."
+}

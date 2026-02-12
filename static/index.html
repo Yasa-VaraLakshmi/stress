@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Voice Stress & Emotion Detection</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="bg-orb orb-a" aria-hidden="true"></div>
+    <div class="bg-orb orb-b" aria-hidden="true"></div>
+    <div class="grid-noise" aria-hidden="true"></div>
+
+    <main class="app">
+      <section class="hero">
+        <div class="hero-copy">
+          
+          <h1>Voice Stress and Emotion Detection</h1>
+          
+        </div>
+        
+      </section>
+
+      <section class="panel unified-panel">
+        <header class="unified-head">
+          
+          <div class="actions">
+            <button id="themeToggle" type="button" class="theme-toggle" aria-label="Toggle color theme">Dark</button>
+            <button id="startBtn">Start Recording</button>
+            <button id="stopBtn" disabled>Stop</button>
+            <span id="timerText" class="pill">00:00</span>
+            <span id="statusText" class="pill status-pill" data-live-state="idle">
+              <span id="statusDot" class="status-dot" aria-hidden="true"></span>
+              <span id="statusLabel">Idle</span>
+            </span>
+          </div>
+        </header>
+
+        <div class="unified-body">
+          <div class="unified-left">
+            <div class="viz-row">
+              <div class="viz-card">
+                <div class="label">Waveform</div>
+                <canvas id="waveform" width="320" height="120"></canvas>
+              </div>
+              <div class="viz-card">
+                <div class="label">Spectrogram</div>
+                <canvas id="spectrogram" width="320" height="120"></canvas>
+              </div>
+            </div>
+
+            <div class="upload-block">
+              <h3>Upload Audio</h3>
+              <p class="subtitle">Upload a WAV file for immediate inference.</p>
+              <form id="uploadForm">
+                <input type="file" id="fileInput" accept=".wav" />
+                <button type="submit">Analyze File</button>
+                <span id="uploadStatus"></span>
+              </form>
+            </div>
+          </div>
+
+          <aside class="unified-right">
+            <div class="analysis-section">
+              <h3>Analysis Result</h3>
+              <div class="metrics">
+                <div class="metric">
+                  <div class="label">Stress Level</div>
+                  <div id="stressLevel" class="value">low (0%)</div>
+                  <div class="bar">
+                    <div id="stressBar" class="fill"></div>
+                  </div>
+                </div>
+                <div class="metric">
+                  <div class="label">Stress Confidence</div>
+                  <div id="stressConfidence" class="value">0%</div>
+                </div>
+                <div class="metric">
+                  <div class="label">Emotion</div>
+                  <div id="emotionValue" class="value">neutral</div>
+                </div>
+                <div class="metric">
+                  <div class="label">Emotion Confidence</div>
+                  <div id="emotionConfidence" class="value">0%</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="analysis-section">
+              <h3>Recent History</h3>
+              <div id="historyList" class="history"></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
